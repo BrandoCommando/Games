@@ -1,0 +1,41 @@
+{
+  "id": "chess",
+  "name": "Chess",
+  "board": { "width": 8, "height": 8 },
+  "players": ["white", "black"],
+  "turnOrder": ["white", "black"],
+  "movementPatterns": [
+    { "id": "rookLine", "directions": [{ "dx": 1, "dy": 0 }, { "dx": -1, "dy": 0 }, { "dx": 0, "dy": 1 }, { "dx": 0, "dy": -1 }], "maxSteps": 7, "canCapture": true, "canMove": true },
+    { "id": "bishopLine", "directions": [{ "dx": 1, "dy": 1 }, { "dx": 1, "dy": -1 }, { "dx": -1, "dy": 1 }, { "dx": -1, "dy": -1 }], "maxSteps": 7, "canCapture": true, "canMove": true },
+    { "id": "kingStep", "directions": [{ "dx": 1, "dy": 0 }, { "dx": -1, "dy": 0 }, { "dx": 0, "dy": 1 }, { "dx": 0, "dy": -1 }, { "dx": 1, "dy": 1 }, { "dx": 1, "dy": -1 }, { "dx": -1, "dy": 1 }, { "dx": -1, "dy": -1 }], "maxSteps": 1, "canCapture": true, "canMove": true },
+    { "id": "knightLeap", "directions": [{ "dx": 1, "dy": 2 }, { "dx": 2, "dy": 1 }, { "dx": -1, "dy": 2 }, { "dx": -2, "dy": 1 }, { "dx": 1, "dy": -2 }, { "dx": 2, "dy": -1 }, { "dx": -1, "dy": -2 }, { "dx": -2, "dy": -1 }], "maxSteps": 1, "canCapture": true, "canMove": true, "canJump": true },
+    { "id": "pawnWhiteMove", "directions": [{ "dx": 0, "dy": -1 }], "maxSteps": 1, "canCapture": false, "canMove": true },
+    { "id": "pawnWhiteCapture", "directions": [{ "dx": 1, "dy": -1 }, { "dx": -1, "dy": -1 }], "maxSteps": 1, "canCapture": true, "canMove": false },
+    { "id": "pawnBlackMove", "directions": [{ "dx": 0, "dy": 1 }], "maxSteps": 1, "canCapture": false, "canMove": true },
+    { "id": "pawnBlackCapture", "directions": [{ "dx": 1, "dy": 1 }, { "dx": -1, "dy": 1 }], "maxSteps": 1, "canCapture": true, "canMove": false }
+  ],
+  "pieceTypes": [
+    { "id": "whiteKing", "side": "white", "symbol": "K", "movementPatternIds": ["kingStep"], "isKing": true },
+    { "id": "whiteQueen", "side": "white", "symbol": "Q", "movementPatternIds": ["rookLine", "bishopLine"] },
+    { "id": "whiteRook", "side": "white", "symbol": "R", "movementPatternIds": ["rookLine"] },
+    { "id": "whiteBishop", "side": "white", "symbol": "B", "movementPatternIds": ["bishopLine"] },
+    { "id": "whiteKnight", "side": "white", "symbol": "N", "movementPatternIds": ["knightLeap"] },
+    { "id": "whitePawn", "side": "white", "symbol": "P", "movementPatternIds": ["pawnWhiteMove", "pawnWhiteCapture"] },
+
+    { "id": "blackKing", "side": "black", "symbol": "k", "movementPatternIds": ["kingStep"], "isKing": true },
+    { "id": "blackQueen", "side": "black", "symbol": "q", "movementPatternIds": ["rookLine", "bishopLine"] },
+    { "id": "blackRook", "side": "black", "symbol": "r", "movementPatternIds": ["rookLine"] },
+    { "id": "blackBishop", "side": "black", "symbol": "b", "movementPatternIds": ["bishopLine"] },
+    { "id": "blackKnight", "side": "black", "symbol": "n", "movementPatternIds": ["knightLeap"] },
+    { "id": "blackPawn", "side": "black", "symbol": "p", "movementPatternIds": ["pawnBlackMove", "pawnBlackCapture"] }
+  ],
+  "initialSetup": [
+    { "type": "blackRook", "x": 0, "y": 0 }, { "type": "blackKnight", "x": 1, "y": 0 }, { "type": "blackBishop", "x": 2, "y": 0 }, { "type": "blackQueen", "x": 3, "y": 0 }, { "type": "blackKing", "x": 4, "y": 0 }, { "type": "blackBishop", "x": 5, "y": 0 }, { "type": "blackKnight", "x": 6, "y": 0 }, { "type": "blackRook", "x": 7, "y": 0 },
+    { "type": "blackPawn", "x": 0, "y": 1 }, { "type": "blackPawn", "x": 1, "y": 1 }, { "type": "blackPawn", "x": 2, "y": 1 }, { "type": "blackPawn", "x": 3, "y": 1 }, { "type": "blackPawn", "x": 4, "y": 1 }, { "type": "blackPawn", "x": 5, "y": 1 }, { "type": "blackPawn", "x": 6, "y": 1 }, { "type": "blackPawn", "x": 7, "y": 1 },
+
+    { "type": "whitePawn", "x": 0, "y": 6 }, { "type": "whitePawn", "x": 1, "y": 6 }, { "type": "whitePawn", "x": 2, "y": 6 }, { "type": "whitePawn", "x": 3, "y": 6 }, { "type": "whitePawn", "x": 4, "y": 6 }, { "type": "whitePawn", "x": 5, "y": 6 }, { "type": "whitePawn", "x": 6, "y": 6 }, { "type": "whitePawn", "x": 7, "y": 6 },
+    { "type": "whiteRook", "x": 0, "y": 7 }, { "type": "whiteKnight", "x": 1, "y": 7 }, { "type": "whiteBishop", "x": 2, "y": 7 }, { "type": "whiteQueen", "x": 3, "y": 7 }, { "type": "whiteKing", "x": 4, "y": 7 }, { "type": "whiteBishop", "x": 5, "y": 7 }, { "type": "whiteKnight", "x": 6, "y": 7 }, { "type": "whiteRook", "x": 7, "y": 7 }
+  ],
+  "winConditions": [{ "type": "noMoves", "requireCheck": true }],
+  "rules": { "selfCheckPrevention": true }
+}

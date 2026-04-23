@@ -1,0 +1,17 @@
+{
+  "id": "tictactoe",
+  "name": "Tic-Tac-Toe",
+  "board": { "width": 3, "height": 3 },
+  "players": ["x", "o"],
+  "turnOrder": ["x", "o"],
+  "movementPatterns": [
+    { "id": "place", "directions": [{ "dx": 0, "dy": 0 }], "maxSteps": 1, "canCapture": false, "canMove": true, "canJump": true }
+  ],
+  "pieceTypes": [
+    { "id": "xMark", "side": "x", "symbol": "X", "movementPatternIds": ["place"] },
+    { "id": "oMark", "side": "o", "symbol": "O", "movementPatternIds": ["place"] }
+  ],
+  "initialSetup": [],
+  "winConditions": [{ "type": "align", "length": 3 }, { "type": "noMoves" }],
+  "rules": { "placePieceTypeByPlayer": { "x": "xMark", "o": "oMark" } }
+}

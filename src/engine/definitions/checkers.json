@@ -1,0 +1,31 @@
+{
+  "id": "checkers",
+  "name": "Checkers",
+  "board": { "width": 8, "height": 8 },
+  "players": ["red", "black"],
+  "turnOrder": ["red", "black"],
+  "movementPatterns": [
+    { "id": "redMove", "directions": [{ "dx": 1, "dy": -1 }, { "dx": -1, "dy": -1 }], "maxSteps": 1, "canCapture": false, "canMove": true },
+    { "id": "blackMove", "directions": [{ "dx": 1, "dy": 1 }, { "dx": -1, "dy": 1 }], "maxSteps": 1, "canCapture": false, "canMove": true },
+    { "id": "redCapture", "directions": [{ "dx": 1, "dy": -1 }, { "dx": -1, "dy": -1 }], "maxSteps": 2, "canCapture": true, "canMove": false, "canJump": true, "requireEmptyMiddle": true },
+    { "id": "blackCapture", "directions": [{ "dx": 1, "dy": 1 }, { "dx": -1, "dy": 1 }], "maxSteps": 2, "canCapture": true, "canMove": false, "canJump": true, "requireEmptyMiddle": true },
+    { "id": "kingMove", "directions": [{ "dx": 1, "dy": 1 }, { "dx": -1, "dy": 1 }, { "dx": 1, "dy": -1 }, { "dx": -1, "dy": -1 }], "maxSteps": 1, "canCapture": false, "canMove": true },
+    { "id": "kingCapture", "directions": [{ "dx": 1, "dy": 1 }, { "dx": -1, "dy": 1 }, { "dx": 1, "dy": -1 }, { "dx": -1, "dy": -1 }], "maxSteps": 2, "canCapture": true, "canMove": false, "canJump": true, "requireEmptyMiddle": true }
+  ],
+  "pieceTypes": [
+    { "id": "redMan", "side": "red", "symbol": "r", "movementPatternIds": ["redMove", "redCapture"], "promote": { "targetType": "redKing", "when": { "toY": [0] } } },
+    { "id": "blackMan", "side": "black", "symbol": "b", "movementPatternIds": ["blackMove", "blackCapture"], "promote": { "targetType": "blackKing", "when": { "toY": [7] } } },
+    { "id": "redKing", "side": "red", "symbol": "R", "movementPatternIds": ["kingMove", "kingCapture"] },
+    { "id": "blackKing", "side": "black", "symbol": "B", "movementPatternIds": ["kingMove", "kingCapture"] }
+  ],
+  "initialSetup": [
+    { "type": "blackMan", "x": 1, "y": 0 }, { "type": "blackMan", "x": 3, "y": 0 }, { "type": "blackMan", "x": 5, "y": 0 }, { "type": "blackMan", "x": 7, "y": 0 },
+    { "type": "blackMan", "x": 0, "y": 1 }, { "type": "blackMan", "x": 2, "y": 1 }, { "type": "blackMan", "x": 4, "y": 1 }, { "type": "blackMan", "x": 6, "y": 1 },
+    { "type": "blackMan", "x": 1, "y": 2 }, { "type": "blackMan", "x": 3, "y": 2 }, { "type": "blackMan", "x": 5, "y": 2 }, { "type": "blackMan", "x": 7, "y": 2 },
+    { "type": "redMan", "x": 0, "y": 5 }, { "type": "redMan", "x": 2, "y": 5 }, { "type": "redMan", "x": 4, "y": 5 }, { "type": "redMan", "x": 6, "y": 5 },
+    { "type": "redMan", "x": 1, "y": 6 }, { "type": "redMan", "x": 3, "y": 6 }, { "type": "redMan", "x": 5, "y": 6 }, { "type": "redMan", "x": 7, "y": 6 },
+    { "type": "redMan", "x": 0, "y": 7 }, { "type": "redMan", "x": 2, "y": 7 }, { "type": "redMan", "x": 4, "y": 7 }, { "type": "redMan", "x": 6, "y": 7 }
+  ],
+  "winConditions": [{ "type": "eliminate" }, { "type": "noMoves" }],
+  "rules": { "mustCapture": true }
+}
